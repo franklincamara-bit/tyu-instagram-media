@@ -1,0 +1,15 @@
+Tabela de bolso: quanto da conta somem 10 stops seguidos
+
+Arriscando 1% por trade, 10 stops seguidos levam 9,6% da conta. Com 2%, 18,3%. Com 5%, 40,1%. E para voltar dos 40,1% você precisa de +67%.
+
+Sequência de stops não é azar raro: com 50% de acerto, 5 stops seguidos aparecem em cerca de 81% das séries de 100 trades.
+
+Antes de definir o risco por trade, olhe a tabela e escolha a linha que você aguenta atravessar sem mudar nada no plano.
+
+Salve para consultar e mande para quem arrisca "só hoje" um pouco mais.
+
+Qual linha da tabela é a sua? 👇
+
+Cálculo e simulação próprios, 100 trades independentes, antes de custos. Conteúdo educativo, não é recomendação de investimento.
+
+#gerenciamentoderisco #daytrade #diariodetrade #mesaproprietaria #psicologiadotrader
