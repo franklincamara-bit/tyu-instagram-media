@@ -10,3 +10,11 @@ Pedido do Franklin (03/12, no chat): tutorial tem que começar de forma introdut
 - Nova cena 1 (17 s) em `intro_v2.py`: cartão "Tutorial · Biblioteca de Setups" → "O que é um setup?" (critérios de formação + regras de entrada e saída) → "Neste vídeo" (1 onde ficam, 2 importar modelo, 3 criar o seu). Avatar-guia (poses oficiais recortadas), balões "Bem-vindo!" e "3 passos".
 - Narração nova `abertura-v2.mp3` (voz Rafael Valente, eleven_v4): "Neste tutorial, você vai conhecer a Biblioteca de Setups e aprender a cadastrar os seus. Setup é o tipo de entrada que você aceita fazer, com regras que dá para conferir no gráfico. Vamos ver onde eles ficam, como importar um modelo pronto e como criar o seu."
 - O resto é o `vid3-final.mp4` a partir de 10,1667 s (cena 2 em diante), sem mudança. Final `vid3-v2-final.mp4` 1:33, −16 LUFS. Capa: a mesma Capa 3 aprovada.
+
+## v3 (03/12/2026) — foco na Biblioteca de Setups (substitui v1 e v2)
+Pedido do Franklin (03/12): o v1 misturava Biblioteca e Gerenciar Setups. Novo vídeo só sobre a Biblioteca; Gerenciar Setups + registro do trade vão para o VID-49.
+No mesmo dia o app passou a ter a Biblioteca como ABA de Gerenciar Setups (abas "Em uso" e "Biblioteca"; botões "Levar para Em uso", "Importar por código"). O v3 já mostra a tela nova.
+- Telas reais da conta de teste (800x600, zoom de página 0,72) em src3/ (fora do repo): setup fictício "Retorno à Máxima da Sessão" criado, compartilhado (código), levado para Em uso, importado por código e APAGADO no fim. Nomes de traders reais e rodapé trocados só no print.
+- Narração por cena em audio3/ (fora do repo): voz Rafael Valente (eleven_v4 via conector Runway, voiceId dX7gRq1dIvLTgUaWpEFn).
+- `vid3v3.py`: cena 1 introdutória (cartão + avatar) + 5 cenas no motor render.py + tela final ("Próximo vídeo: Gerenciar Setups: o setup no registro do trade"). Final `vid3-v3-final.mp4` 1:36, −16 LUFS.
+- Capas: `capa3v3.py` → vid3-v3-capa-1/2/3.jpg (Seu playbook de setups · Mande seu setup por código · Ideia → Teste → Em uso).
