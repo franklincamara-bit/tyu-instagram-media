@@ -1,0 +1,6 @@
+# VID-24 — Como cadastrar seus erros (tutorial narrado com quadros, 1:03)
+Produzido em 07/12/2026 (rotina de produção). Motor `render.py` (tutorial-narrado-v2) + avatar-guia (`vid3.py`) + cena 1 introdutória (`vid24.py`, regra de 03/12: tutorial começa apresentando o recurso, sem gancho de consequência).
+- Telas reais da conta de teste (800×600, zoom de página 0,72) em 07/12: menu Configurações › Gerenciar Erros, Tipos de Erros (5 cartões), janela Novo Erro vazia, com nome e com descrição. **Nada salvo**: o formulário foi preenchido com o exemplo "Operou fora do horário" e fechado sem salvar; o cartão novo na lista é montagem no DOM. Rodapé trocado por "Trader Demo" só no print. Prints e áudios ficam fora do repo (`src/`, `audio/`).
+- Ajuste ao roteiro aprovado: a cena 1 deixou de abrir com "Você só corrige o erro que tem nome" e passou a ser introdutória ("Neste tutorial, você vai conhecer a tela Tipos de Erros…"); o exemplo de nome virou "Operou fora do horário" (o roteiro usava "Entrada Antecipada", que já existe na lista).
+- Narração Rafael Valente (eleven_v4 via conector Runway, voiceId dX7gRq1dIvLTgUaWpEFn), uma geração por cena.
+- Render: `python3 vid24.py` → `out/vid24-final.mp4` (−16 LUFS) + prévia 720p. Capas: `python3 capa24.py` (3 opções 1280×720).
