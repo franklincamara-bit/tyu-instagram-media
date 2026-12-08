@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- TYU-28 v2: camada de textos (fundo transparente) sobre o vídeo animado do personagem. renderAt(t). -->
+<style>
+@font-face{font-family:Hand;src:url(assets/caveat-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Archivo;src:url(assets/archivo-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Archivo;src:url(assets/archivo-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Archivo;src:url(assets/archivo-latin-900-normal.woff2) format('woff2');font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Archivo}
+.bar{position:absolute;left:40px;right:40px;top:250px;background:#fff;border-radius:28px;box-shadow:0 12px 0 #0B1533,0 24px 40px rgba(0,0,0,.25);padding:30px 44px 38px;opacity:0;transform-origin:50% 0}
+.lab{font-weight:800;font-size:40px;letter-spacing:3px;color:#64748B;text-transform:uppercase}
+.lab b{color:#E5484D}
+.big{font-weight:900;font-size:84px;line-height:1.02;letter-spacing:-2px;color:#0B1533;margin-top:8px}
+.big em{font-style:normal;color:#2563EB}
+.big.r em{color:#E5484D}
+#flash{position:absolute;inset:0;background:#E5484D;opacity:0}
+#stamp{position:absolute;left:110px;top:820px;width:860px;text-align:center;font:900 150px Archivo;white-space:nowrap;color:#E5484D;border:18px solid #E5484D;border-radius:34px;padding:4px 0 14px;background:rgba(255,255,255,.93);opacity:0;letter-spacing:-3px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#stamp small{display:block;font:800 40px Archivo;letter-spacing:8px;margin-top:-16px}
+.stk{position:absolute;opacity:0;transform-origin:50% 50%}
+.bub{background:#fff;border:8px solid #0B1533;border-radius:46px;padding:22px 36px 30px;font:700 76px/1.0 Hand;color:#0B1533;box-shadow:0 16px 0 rgba(11,21,51,.35);white-space:nowrap}
+.tag{font:900 96px Archivo;color:#fff;background:#E5484D;border:8px solid #fff;border-radius:26px;padding:6px 34px 14px;box-shadow:0 14px 0 #7f1d1d,0 20px 40px rgba(0,0,0,.3);letter-spacing:-2px;white-space:nowrap}
+.tag.y{background:#FFD43B;color:#0B1533;box-shadow:0 14px 0 #8a6d00,0 20px 40px rgba(0,0,0,.3)}
+#score{position:absolute;left:60px;top:1280px;background:#0B1533;border-radius:26px;padding:20px 34px 24px;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#score .h{font:800 30px Archivo;letter-spacing:4px;color:#94A3B8}
+#score .v{font:900 110px/1 Archivo;color:#FF6B70;letter-spacing:-3px}
+#selo{position:absolute;left:60px;top:1488px;font:800 26px Archivo;color:#fff;background:rgba(11,21,51,.75);padding:10px 18px;border-radius:12px;letter-spacing:1px;opacity:0}
+#end{position:absolute;inset:0;opacity:0;background:radial-gradient(1100px 1300px at 50% 40%,#2F6BFF,#1E40AF 55%,#0B1533);overflow:hidden}
+#end:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff10 2px,transparent 2px),linear-gradient(90deg,#ffffff10 2px,transparent 2px);background-size:72px 72px}
+#end .q{position:absolute;left:70px;right:70px;top:430px;font:900 104px/1.0 Archivo;color:#fff;letter-spacing:-3px}
+#end .q em{font-style:normal;color:#FFD43B}
+#end .s{position:absolute;left:70px;right:110px;top:900px;font:700 50px/1.2 Archivo;color:#DCE6FF}
+#end .card{position:absolute;left:70px;right:70px;top:1180px;height:250px;background:#fff;border-radius:34px;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#end .card img{width:560px}
+#end .card div{font:800 40px Archivo;color:#2563EB;margin-top:-6px}
+#end .d{position:absolute;left:70px;right:70px;top:1490px;font:700 28px Archivo;color:#B9C7EE;text-align:center}
+</style></head><body>
+<div id="flash"></div>
+<div class="bar" id="b1"><div class="lab">Eu, 9h28:</div><div class="big">“Hoje eu respeito <em>o stop.</em>”</div></div>
+<div class="bar" id="b2"><div class="lab">Eu, <b>9h31</b>:</div><div class="big r">3 minutos depois do <em>primeiro stop</em>:</div></div>
+<div class="bar" id="b3"><div class="lab">Eu, 9h40:</div><div class="big r">A regra durou <em>3 minutos.</em></div></div>
+<div id="stamp">STOP −1R<small>9H28</small></div>
+<div class="stk" id="k1" style="left:90px;top:760px"><div class="bub">só mais um pra recuperar…</div></div>
+<div class="stk" id="k2" style="left:600px;top:930px"><div class="tag">MÃO 2×</div></div>
+<div class="stk" id="k3" style="left:330px;top:1100px"><div class="tag y">AGORA VAI</div></div>
+<div id="score"><div class="h">CONTA DO DIA</div><div class="v" id="sv">−1R</div></div>
+<div id="selo">Exemplo ilustrativo · conta demo</div>
+<div id="end">
+  <div class="q">Manda pra quem jurou isso <em>hoje cedo.</em></div>
+  <div class="s">A regra quebra nos 3 minutos depois do primeiro stop. Anote no diário o que você fez neles, não só o resultado.</div>
+  <div class="card"><img src="assets/logo.png"><div>tradeyouup.net</div></div>
+  <div class="d">Conteúdo educativo. Não é recomendação de investimento.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eob=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eo=x=>1-Math.pow(1-cl(x),3);
+function win(t,a,b,fi=.18,fo=.15){if(t<a||t>b)return 0;return Math.min(cl((t-a)/fi),cl((b-t)/fo))}
+function bar(el,t,a,b){const o=win(t,a,b,.2,.12);el.style.opacity=o;const p=eob((t-a)/.35);el.style.transform=`translateY(${(1-p)*-60}px) scale(${.9+.1*p})`}
+function pop(el,t,a,b,rot=0){const o=win(t,a,b,.08,.12);el.style.opacity=o;const p=eob((t-a)/.3);const wob=Math.sin((t-a)*9)*2*Math.exp(-(t-a)*2);el.style.transform=`scale(${.4+.6*p}) rotate(${rot+wob}deg)`}
+window.renderAt=function(t){
+  bar($('b1'),t,0.15,4.95);
+  bar($('b2'),t,5.55,10.95);
+  bar($('b3'),t,11.25,15.95);
+  // flash + carimbo
+  $('flash').style.opacity=t>4.95&&t<5.5?0.55*(1-cl((t-4.95)/.55)):0;
+  const so=win(t,5.0,6.0,.05,.25);$('stamp').style.opacity=so;
+  const sp=eo((t-5.0)/.22);$('stamp').style.transform=`scale(${2.2-1.2*sp}) rotate(${-8+Math.sin(t*40)*(t<5.4?2:0)}deg)`;
+  pop($('k1'),t,6.1,10.95,-3);
+  pop($('k2'),t,7.6,10.95,6);
+  pop($('k3'),t,9.1,10.95,-5);
+  const sc=win(t,6.1,10.95,.15,.12);$('score').style.opacity=sc;$('selo').style.opacity=sc;
+  $('sv').textContent=t<7.6?'−1R':(t<9.1?'−3R':'−6R');
+  const bump=t>=7.6&&t<7.9?1+.15*Math.sin((t-7.6)/.3*Math.PI):(t>=9.1&&t<9.4?1+.15*Math.sin((t-9.1)/.3*Math.PI):1);
+  $('score').style.transform=`scale(${bump})`;
+  // tela final
+  const e=cl((t-16.0)/.3);$('end').style.opacity=e;
+  const q=eob((t-16.1)/.45);document.querySelector('#end .q').style.transform=`translateY(${(1-q)*80}px)`;
+  document.querySelector('#end .s').style.opacity=cl((t-16.6)/.3);
+  document.querySelector('#end .card').style.transform=`scale(${.85+.15*eob((t-16.9)/.4)})`;
+  document.querySelector('#end .card').style.opacity=cl((t-16.9)/.2);
+};
+document.fonts.ready.then(()=>{const i=document.querySelector('img');(i.complete?Promise.resolve():new Promise(r=>i.onload=r)).then(()=>{window.READY=true})});
+</script></body></html>

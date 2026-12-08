@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Capa TYU-28 v2 (1080x1920): quadro do personagem irritado + título grosso branco/amarelo + faixa inclinada. -->
+<style>
+@font-face{font-family:Archivo;src:url(assets/archivo-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Archivo;src:url(assets/archivo-latin-900-normal.woff2) format('woff2');font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Archivo;background:#0B1533}
+#bg{position:absolute;inset:0;background:url(assets/capa-bg.jpg) center/cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,51,.92) 0%,rgba(11,21,51,.55) 26%,rgba(11,21,51,0) 42%,rgba(11,21,51,0) 70%,rgba(11,21,51,.75) 100%)}
+.t{position:absolute;left:56px;right:40px;top:130px;font-weight:900;font-size:124px;line-height:.98;letter-spacing:-3px;color:#fff;text-transform:uppercase;
+  -webkit-text-stroke:5px #0B1533;paint-order:stroke fill;text-shadow:0 10px 0 #0B1533,0 18px 30px rgba(0,0,0,.5)}
+.t em{font-style:normal;color:#FFD43B}
+.band{position:absolute;left:-40px;right:-40px;top:900px;transform:rotate(-4deg);background:#E5484D;padding:22px 90px 28px;box-shadow:0 12px 0 #7f1d1d,0 20px 40px rgba(0,0,0,.4)}
+.band div{font-weight:900;font-size:66px;color:#fff;letter-spacing:-1px;text-transform:uppercase;white-space:nowrap}
+.seal{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;background:#fff;border-radius:30px;padding:22px 40px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.seal img{width:420px;display:block}
+</style></head><body>
+<div id="bg"></div><div id="shade"></div>
+<div class="t">“Hoje eu respeito <em>o stop.</em>”</div>
+<div class="band"><div>Eu, 3 minutos depois…</div></div>
+<div class="seal"><img src="assets/logo.png"></div>
+</body></html>
