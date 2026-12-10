@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lime;src:url(assets/limelight-latin-400-normal.woff2)}
+@font-face{font-family:PlayI;font-style:italic;font-weight:700;src:url(assets/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Play;font-weight:800;src:url(assets/playfair-display-latin-800-normal.woff2)}
+html,body{margin:0;background:#000}
+.card{width:1080px;height:1920px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#262626 0%,#111 55%,#000 100%);
+  color:#f2ece0;display:flex;align-items:center;justify-content:center;text-align:center}
+.frame{position:absolute;inset:150px 90px;border:6px solid #e9e1d0;}
+.frame::before{content:"";position:absolute;inset:16px;border:2px solid #e9e1d0}
+.c{position:absolute;width:64px;height:64px;border:6px solid #e9e1d0;background:#111}
+.tl{top:-36px;left:-36px;border-radius:0 0 64px 0}
+.tr{top:-36px;right:-36px;border-radius:0 0 0 64px}
+.bl{bottom:-36px;left:-36px;border-radius:0 64px 0 0}
+.br{bottom:-36px;right:-36px;border-radius:64px 0 0 0}
+.orn{font-family:Play;font-size:46px;letter-spacing:18px;opacity:.85;margin:34px 0}
+.inner{position:relative;z-index:2;padding:0 150px}
+.hora{font-family:Lime;font-size:150px;letter-spacing:6px;line-height:1}
+.frase{font-family:PlayI;font-style:italic;font-weight:700;font-size:96px;line-height:1.18}
+.big{font-family:Lime;font-size:128px;line-height:1.08;letter-spacing:3px}
+.small{font-family:PlayI;font-style:italic;font-weight:700;font-size:54px;opacity:.9}
+.studio{font-family:Lime;font-size:44px;letter-spacing:10px;opacity:.9}
+.amarelo{color:#FFD43B}
+.logo{background:#f2ece0;border-radius:22px;padding:26px 46px;display:inline-block;margin-top:60px}
+.logo img{width:480px;display:block}
+.site{font-family:Play;font-size:42px;letter-spacing:4px;margin-top:26px;opacity:.9}
+.legal{position:absolute;bottom:200px;left:0;right:0;font-family:Play;font-size:26px;opacity:.6;letter-spacing:1px}
+</style></head><body>
+<div id="cards"></div>
+<script>
+const ORN='✦ ✦ ✦';
+const cards={
+ titulo:`<div class="studio">TRADE YOU UP<br>APRESENTA</div><div class="orn">${ORN}</div>
+   <div class="big">HOJE EU<br>RESPEITO<br>O STOP</div><div class="orn">${ORN}</div>
+   <div class="small">um drama em três minutos</div>`,
+ c1:`<div class="hora">9h28</div><div class="orn">${ORN}</div><div class="frase">Um homem<br>de palavra.</div>`,
+ c2:`<div class="hora">9h30</div><div class="orn">${ORN}</div><div class="frase">O primeiro<br>stop.</div>`,
+ c3:`<div class="hora">9h31</div><div class="orn">${ORN}</div><div class="frase">“Só mais um…<br>pra recuperar.”</div>`,
+ c4:`<div class="hora">9h40</div>`,
+ c5:`<div class="frase">A regra<br>durou</div><div class="big amarelo" style="margin-top:20px;font-size:112px;white-space:nowrap">3 MINUTOS.</div>`,
+ fim:`<div class="big" style="font-size:150px">FIM?</div><div class="orn">${ORN}</div>
+   <div class="frase" style="font-size:80px">Manda pra quem<br>jurou isso<br><span class="amarelo">hoje cedo.</span></div>
+   <div class="logo"><img src="assets/logo.png"></div><div class="site">tradeyouup.net</div>`
+};
+const which=new URLSearchParams(location.search).get('c')||'titulo';
+document.getElementById('cards').innerHTML=`<div class="card"><div class="frame"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span></div><div class="inner">${cards[which]}</div>${which==='fim'?'<div class="legal">Conteúdo educativo. Não é recomendação de investimento.</div>':''}</div>`;
+</script></body></html>

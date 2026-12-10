@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lime;src:url(assets/limelight-latin-400-normal.woff2)}
+@font-face{font-family:PlayI;font-style:italic;font-weight:700;src:url(assets/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Play;font-weight:800;src:url(assets/playfair-display-latin-800-normal.woff2)}
+html,body{margin:0}
+.capa{width:1080px;height:1920px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 42%,#2f5fe0 0%,#1a3a9e 45%,#0a1640 100%)}
+.rays{position:absolute;inset:-400px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.06) 0deg 6deg,transparent 6deg 14deg)}
+.foto{position:absolute;left:120px;top:640px;width:840px;height:860px;background:#111;
+  border:14px solid #f2ece0;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(-2deg);overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;
+  filter:grayscale(1) sepia(.35) contrast(1.25) brightness(.95)}
+.foto::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.55) 100%)}
+.perf{position:absolute;top:0;bottom:0;width:34px;background:repeating-linear-gradient(#0b0b0b 0 26px,#f2ece0 26px 44px,#0b0b0b 44px 70px)}
+.perf.l{left:0}.perf.r{right:0}
+.titulo{position:absolute;top:110px;left:0;right:0;text-align:center;font-family:Lime;
+  font-size:140px;line-height:.98;color:#fff;letter-spacing:2px;
+  text-shadow:0 8px 0 #0a1640,0 14px 30px rgba(0,0,0,.5);-webkit-text-stroke:3px #0a1640}
+.titulo .y{color:#FFD43B}
+.faixa{position:absolute;top:1440px;left:-60px;right:-60px;height:120px;background:#e2332f;
+  transform:rotate(-4deg);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.faixa span{font-family:Play;font-weight:800;font-size:58px;color:#fff;letter-spacing:6px}
+.sub{position:absolute;top:1620px;left:0;right:0;text-align:center;font-family:PlayI;font-style:italic;
+  font-weight:700;font-size:54px;color:#f2ece0}
+.selo{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;border-radius:18px;padding:14px 30px}
+.selo img{width:250px;display:block}
+</style></head><body>
+<div class="capa">
+  <div class="rays"></div>
+  <div class="titulo">HOJE EU<br>RESPEITO<br><span class="y">O STOP</span></div>
+  <div class="foto"><img src="keyframes/k2.jpg"><div class="perf l"></div><div class="perf r"></div></div>
+  <div class="faixa"><span>UM FILME MUDO</span></div>
+  <div class="sub">a regra durou 3 minutos</div>
+  <div class="selo"><img src="assets/logo.png"></div>
+</div>
+</body></html>
